@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tài Chính Gia Đình 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  --bg:#f5f6fa;--surface:#fff;--surface2:#f8f9fc;--surface3:#eef0f7;
+  --border:#e4e7f0;--border2:#d0d5e8;
+  --accent:#4361ee;--accent2:#7048e8;--accent-light:#eef0ff;
+  --green:#0ea472;--green-light:#e6f7f2;
+  --red:#e63757;--red-light:#fde8ed;
+  --yellow:#f5a623;--yellow-light:#fff5e0;
+  --text:#1a1d2e;--text2:#4a5072;--text3:#8b90ae;--text4:#b8bcce;
+  --mono:'DM Mono',monospace;--sans:'Be Vietnam Pro',sans-serif;
+  --radius:14px;--radius-sm:9px;
+  --shadow:0 1px 3px rgba(67,97,238,.06),0 4px 16px rgba(67,97,238,.05);
+  --shadow-md:0 2px 8px rgba(67,97,238,.08),0 8px 28px rgba(67,97,238,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);min-height:100vh;font-size:14px;line-height:1.5}
+.app-header{background:var(--surface);border-bottom:1px solid var(--border);padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:62px;position:sticky;top:0;z-index:100;box-shadow:0 1px 0 var(--border)}
+.app-logo{display:flex;align-items:center;gap:11px}
+.logo-icon{width:36px;height:36px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px}
+.logo-title{font-weight:800;font-size:16px;color:var(--text)}
+.logo-sub{font-size:11px;color:var(--text3);margin-top:1px}
+.header-right{display:flex;align-items:center;gap:8px}
+.sync-badge{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--text3);padding:5px 10px;border-radius:20px;background:var(--surface2);border:1px solid var(--border)}
+.sync-dot{width:6px;height:6px;border-radius:50%;background:#94a3b8;transition:background .3s}
+.sync-dot.online{background:var(--green)}.sync-dot.syncing{background:var(--yellow);animation:blink .7s infinite}.sync-dot.error{background:var(--red)}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.btn-hdr{display:flex;align-items:center;gap:6px;padding:7px 14px;border-radius:var(--radius-sm);font-size:12.5px;font-weight:600;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text2);font-family:var(--sans);transition:all .15s}
+.btn-hdr:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-light)}
+.btn-hdr.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn-hdr.primary:hover{background:var(--accent2)}
+.nav-tabs{background:var(--surface);border-bottom:1px solid var(--border);display:flex;padding:0 20px;overflow-x:auto;scrollbar-width:none;gap:2px}
+.nav-tabs::-webkit-scrollbar{display:none}
+.nav-tab{display:flex;align-items:center;gap:7px;padding:14px 16px;font-size:13px;font-weight:600;color:var(--text3);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:all .15s;font-family:var(--sans)}
+.nav-tab:hover{color:var(--text2)}.nav-tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.main{max-width:1260px;margin:0 auto;padding:24px 20px}
+.tab-panel{display:none}.tab-panel.active{display:block}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:18px;overflow:hidden}
+.card-header{padding:16px 20px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.card-title{font-size:13.5px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:7px}
+.card-body{padding:20px}
+.kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+@media(max-width:700px){.kpi-grid{grid-template-columns:1fr}}
+@media(min-width:701px) and (max-width:960px){.kpi-grid{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:box-shadow .2s,transform .2s}
+.kpi:hover{box-shadow:var(--shadow-md);transform:translateY(-1px)}
+.kpi::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:3px 3px 0 0}
+.kpi.k-inc::after{background:var(--green)}.kpi.k-exp::after{background:var(--red)}.kpi.k-bal::after{background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.kpi-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:12px}
+.kpi.k-inc .kpi-icon{background:var(--green-light)}.kpi.k-exp .kpi-icon{background:var(--red-light)}.kpi.k-bal .kpi-icon{background:var(--accent-light)}
+.kpi-label{font-size:11.5px;color:var(--text3);font-weight:600;text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px}
+.kpi-value{font-family:var(--mono);font-size:22px;font-weight:500;margin-bottom:3px}
+.kpi.k-inc .kpi-value{color:var(--green)}.kpi.k-exp .kpi-value{color:var(--red)}.kpi.k-bal .kpi-value{color:var(--accent)}
+.kpi-sub{font-size:11.5px;color:var(--text3)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.form-grid{grid-template-columns:1fr}}
+.form-group{display:flex;flex-direction:column;gap:5px}.form-group.full{grid-column:1/-1}
+.form-label{font-size:11.5px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.5px}
+.form-input,.form-select{background:var(--surface2);border:1.5px solid var(--border);color:var(--text);padding:9px 12px;border-radius:var(--radius-sm);font-size:13.5px;font-family:var(--sans);outline:none;transition:border-color .15s,box-shadow .15s;width:100%}
+.form-input:focus,.form-select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(67,97,238,.1)}
+.form-input::placeholder{color:var(--text4)}.form-select option{background:#fff}
+.type-toggle{display:flex;background:var(--surface2);border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:3px;gap:3px}
+.type-btn{flex:1;padding:7px 14px;border-radius:7px;font-size:12.5px;font-weight:700;cursor:pointer;border:none;background:transparent;color:var(--text3);font-family:var(--sans);transition:all .15s}
+.type-btn.active.t-exp{background:var(--red);color:#fff}.type-btn.active.t-inc{background:var(--green);color:#fff}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border-radius:var(--radius-sm);font-size:13px;font-weight:600;font-family:var(--sans);cursor:pointer;border:none;transition:all .15s}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 2px 8px rgba(67,97,238,.25)}
+.btn-primary:hover{background:var(--accent2);transform:translateY(-1px)}
+.btn-secondary{background:var(--surface);border:1.5px solid var(--border);color:var(--text2)}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent)}
+.btn-danger{background:transparent;border:1.5px solid var(--red);color:var(--red)}
+.btn-danger:hover{background:var(--red);color:#fff}
+.table-wrap{overflow-x:auto}
+.data-table{width:100%;border-collapse:collapse;font-size:13px}
+.data-table th{padding:10px 14px;text-align:left;font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.7px;border-bottom:2px solid var(--border);white-space:nowrap;background:var(--surface2)}
+.data-table td{padding:11px 14px;border-bottom:1px solid var(--border);color:var(--text2);vertical-align:middle}
+.data-table tbody tr:last-child td{border-bottom:none}
+.data-table tbody tr:hover td{background:var(--surface2)}
+.data-table tr.total-row td{font-weight:700;color:var(--text);background:var(--surface3)}
+.amt-pos{color:var(--green)!important;font-family:var(--mono);font-weight:500}
+.amt-neg{color:var(--red)!important;font-family:var(--mono);font-weight:500}
+.amt-mono{font-family:var(--mono)}
+.badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700}
+.badge-inc{background:var(--green-light);color:#0a8560}.badge-exp{background:var(--red-light);color:#c02040}
+.cat-pill{display:inline-flex;align-items:center;padding:3px 9px;border-radius:20px;font-size:11.5px;font-weight:500;background:var(--surface3);color:var(--text2);white-space:nowrap;border:1px solid var(--border)}
+.month-nav{display:flex;align-items:center;gap:10px}
+.m-btn{background:var(--surface2);border:1.5px solid var(--border);color:var(--text2);width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;transition:all .15s}
+.m-btn:hover{border-color:var(--accent);color:var(--accent)}
+.m-label{font-weight:700;font-size:14px;min-width:110px;text-align:center;color:var(--text)}
+.prog-wrap{background:var(--surface3);border-radius:6px;height:7px;overflow:hidden;margin-top:5px}
+.prog-bar{height:100%;border-radius:6px;transition:width .5s ease}
+.prog-green{background:var(--green)}.prog-yellow{background:var(--yellow)}.prog-red{background:var(--red)}
+.filter-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.filter-bar .form-input,.filter-bar .form-select{width:auto;padding:7px 10px;font-size:13px}
+.empty{text-align:center;padding:44px 20px;color:var(--text3)}
+.empty-icon{font-size:36px;margin-bottom:10px}.empty-text{font-size:13.5px}
+.loading-state{display:flex;flex-direction:column;align-items:center;gap:12px;padding:44px 20px;color:var(--text3)}
+.spinner{width:22px;height:22px;border:2px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;display:inline-block}
+.toast-wrap{position:fixed;bottom:20px;right:20px;display:flex;flex-direction:column;gap:8px;z-index:9999}
+.toast{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:11px 16px;font-size:13px;font-weight:500;display:flex;align-items:center;gap:9px;box-shadow:var(--shadow-md);animation:slideUp .25s ease;max-width:340px}
+.toast.t-ok{border-left:3px solid var(--green)}.toast.t-err{border-left:3px solid var(--red)}.toast.t-info{border-left:3px solid var(--accent)}
+@keyframes slideUp{from{transform:translateY(16px);opacity:0}to{transform:translateY(0);opacity:1}}
+/* ── Tags (thu nhập / người / tài khoản) ── */
+.tag-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.tag-item{display:flex;align-items:center;gap:5px;background:var(--surface3);padding:4px 10px;border-radius:20px;font-size:12px;color:var(--text2);font-weight:500;border:1px solid var(--border)}
+.tag-rm{background:none;border:none;color:var(--text3);cursor:pointer;font-size:14px;line-height:1;padding:0}
+.tag-rm:hover{color:var(--red)}
+.settings-sec{margin-bottom:22px}
+.settings-title{font-size:12px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.8px;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+/* ── Group tree (hạng mục & định mức) ── */
+.grp-block{border:1.5px solid var(--border);border-radius:var(--radius-sm);margin-bottom:10px;overflow:hidden;transition:box-shadow .15s}
+.grp-block:hover{box-shadow:var(--shadow)}
+.grp-header{display:flex;align-items:center;gap:10px;padding:11px 14px;background:var(--surface2);cursor:pointer;user-select:none;transition:background .15s}
+.grp-header:hover{background:var(--surface3)}
+.grp-color{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+.grp-name{flex:1;font-size:13px;font-weight:700;color:var(--text)}
+.grp-summary{font-size:11.5px;color:var(--text3);font-family:var(--mono);margin-right:4px}
+.grp-chevron{font-size:11px;color:var(--text3);transition:transform .2s;flex-shrink:0}
+.grp-block.open .grp-chevron{transform:rotate(90deg)}
+.grp-body{display:none;border-top:1px solid var(--border)}
+.grp-block.open .grp-body{display:block}
+/* budget sub-rows */
+.sub-row{display:flex;align-items:center;gap:10px;padding:9px 14px 9px 34px;border-bottom:1px solid var(--border);transition:background .1s}
+.sub-row:last-child{border-bottom:none}
+.sub-row:hover{background:var(--surface2)}
+.sub-name{flex:1;font-size:13px;color:var(--text2)}
+.sub-badge{font-size:10px;background:var(--accent-light);color:var(--accent);padding:2px 6px;border-radius:10px;font-weight:600;margin-left:4px}
+.bud-input{background:var(--surface2);border:1.5px solid var(--border);color:var(--text);padding:6px 10px;border-radius:var(--radius-sm);font-size:13px;font-family:var(--mono);width:140px;text-align:right;outline:none;transition:border-color .15s}
+.bud-input:focus{border-color:var(--accent);background:var(--surface)}
+.bud-row{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--border)}
+.bud-row:last-child{border-bottom:none}
+.bud-label{flex:1;font-size:13px;color:var(--text)}
+/* cat-management sub-rows */
+.cat-sub-row{display:flex;align-items:center;gap:8px;padding:7px 14px 7px 34px;border-bottom:1px solid var(--border)}
+.cat-sub-row:last-child{border-bottom:none}
+.cat-sub-row:hover{background:var(--surface2)}
+.cat-sub-name{flex:1;font-size:13px;color:var(--text2)}
+/* add-sub form inside group */
+.grp-add-row{display:flex;align-items:center;gap:8px;padding:9px 14px 9px 34px;background:var(--surface3);border-top:1px solid var(--border)}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:900px){.two-col{grid-template-columns:1fr}}
+.tog{position:relative;display:inline-block;width:42px;height:23px}
+.tog input{opacity:0;width:0;height:0}
+.tog-sl{position:absolute;cursor:pointer;inset:0;background:var(--border2);border-radius:23px;transition:.25s}
+.tog-sl:before{content:'';position:absolute;height:17px;width:17px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:.25s;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.tog input:checked+.tog-sl{background:var(--accent)}
+.tog input:checked+.tog-sl:before{transform:translateX(19px)}
+.del-btn{background:transparent;border:none;color:var(--text4);cursor:pointer;padding:4px 5px;border-radius:5px;transition:all .15s;font-size:13px;line-height:1}
+.del-btn:hover{color:var(--red);background:var(--red-light)}
+.edit-btn{background:transparent;border:none;color:var(--text4);cursor:pointer;padding:4px 5px;border-radius:5px;transition:all .15s;font-size:13px;line-height:1}
+.edit-btn:hover{color:var(--accent);background:var(--accent-light)}
+.pie-wrap{display:flex;flex-direction:column;align-items:center;gap:12px;padding:8px 0}
+.pie-legend{display:flex;flex-direction:column;gap:5px;width:100%;max-width:300px}
+.pie-legend-row{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text2)}
+.pie-legend-dot{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+.pie-legend-name{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pie-legend-val{font-family:var(--mono);font-size:11.5px;color:var(--text3)}
+.report-cols{display:grid;grid-template-columns:360px 1fr;gap:18px;align-items:start}
+@media(max-width:980px){.report-cols{grid-template-columns:1fr}}
+.yr-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:640px){.yr-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:641px) and (max-width:900px){.yr-grid{grid-template-columns:repeat(3,1fr)}}
+.yr-card{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:14px;transition:all .15s;cursor:pointer}
+.yr-card:hover{border-color:var(--accent);box-shadow:var(--shadow-md)}
+.yr-card.cur{border-color:var(--accent);background:var(--accent-light)}
+.yr-name{font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+.yr-inc{font-family:var(--mono);font-size:12.5px;color:var(--green);margin-bottom:2px}
+.yr-exp{font-family:var(--mono);font-size:12.5px;color:var(--red);margin-bottom:3px}
+.yr-bal{font-family:var(--mono);font-size:12px}
+.bva-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--border)}
+.bva-row:last-child{border-bottom:none}
+.bva-info{flex:1;min-width:0}
+.bva-name{font-size:13px;font-weight:600;color:var(--text);margin-bottom:2px}
+.bva-sub{font-size:11px;color:var(--text3)}
+.bva-nums{text-align:right;flex-shrink:0}
+.bva-spent{font-family:var(--mono);font-size:14px;font-weight:500;color:var(--text)}
+.bva-lim{font-family:var(--mono);font-size:11px;color:var(--text3)}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:1000;align-items:center;justify-content:center}
+.modal-bg.open{display:flex}
+.modal-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:28px;max-width:540px;width:calc(100% - 32px);max-height:90vh;overflow-y:auto;box-shadow:var(--shadow-md)}
+.modal-title{font-size:17px;font-weight:800;margin-bottom:18px}
+.api-box{background:linear-gradient(135deg,#f0f3ff,#f5eeff);border:1.5px solid rgba(67,97,238,.15);border-radius:var(--radius);padding:20px;margin-bottom:18px}
+.api-box-title{font-size:14px;font-weight:700;color:var(--accent);margin-bottom:6px}
+.api-box-desc{font-size:13px;color:var(--text2);line-height:1.65;margin-bottom:14px}
+.api-step{display:flex;gap:9px;margin-bottom:9px;font-size:13px;color:var(--text2);align-items:flex-start}
+.api-step-n{width:20px;height:20px;border-radius:50%;background:var(--accent);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+</style>
+</head>
+<body>
+<header class="app-header">
+  <div class="app-logo">
+    <div class="logo-icon">💰</div>
+    <div><div class="logo-title">Tài Chính Gia Đình</div><div class="logo-sub">Financial Control FY2026</div></div>
+  </div>
+  <div class="header-right">
+    <div class="sync-badge"><div class="sync-dot" id="syncDot"></div><span id="syncLabel">Chưa kết nối</span></div>
+    <button class="btn-hdr" id="syncBtn" onclick="syncAll()">↺ Đồng bộ</button>
+    <button class="btn-hdr primary" onclick="openCfgModal()">⚙ Cấu hình</button>
+  </div>
+</header>
+<nav class="nav-tabs">
+  <div class="nav-tab active" data-tab="tx" onclick="goTab('tx')">📝 Nhập giao dịch</div>
+  <div class="nav-tab" data-tab="month" onclick="goTab('month')">📊 Báo cáo tháng</div>
+  <div class="nav-tab" data-tab="year" onclick="goTab('year')">📈 Biến động năm</div>
+  <div class="nav-tab" data-tab="cfg" onclick="goTab('cfg')">⚙️ Cài đặt</div>
+</nav>
+<div class="main">
+
+<!-- TAB 1 -->
+<div class="tab-panel active" id="tab-tx">
+  <div class="kpi-grid">
+    <div class="kpi k-inc"><div class="kpi-icon">📈</div><div class="kpi-label">Thu nhập tháng này</div><div class="kpi-value" id="k-inc">—</div><div class="kpi-sub" id="k-inc-s">—</div></div>
+    <div class="kpi k-exp"><div class="kpi-icon">📉</div><div class="kpi-label">Chi tiêu tháng này</div><div class="kpi-value" id="k-exp">—</div><div class="kpi-sub" id="k-exp-s">—</div></div>
+    <div class="kpi k-bal"><div class="kpi-icon">💼</div><div class="kpi-label">Còn lại / Dư</div><div class="kpi-value" id="k-bal">—</div><div class="kpi-sub" id="k-bal-s">—</div></div>
+  </div>
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">➕ Nhập giao dịch mới</div>
+      <div class="type-toggle">
+        <button class="type-btn active t-exp" id="tBtnExp" onclick="setType('exp')">Chi tiêu</button>
+        <button class="type-btn t-inc" id="tBtnInc" onclick="setType('inc')">Thu nhập</button>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="form-grid">
+        <div class="form-group"><label class="form-label">Ngày</label><input type="date" class="form-input" id="fDate"></div>
+        <div class="form-group"><label class="form-label">Số tiền (₫)</label><input type="text" class="form-input" id="fAmt" placeholder="0" oninput="fmtAmt(this)"></div>
+        <div class="form-group"><label class="form-label" id="fCatLbl">Hạng mục chi tiêu</label><select class="form-select" id="fCat"></select></div>
+        <div class="form-group"><label class="form-label">Tài khoản</label><select class="form-select" id="fAcc"></select></div>
+        <div class="form-group"><label class="form-label">Người thực hiện</label><select class="form-select" id="fPerson"></select></div>
+        <div class="form-group"><label class="form-label">Ghi chú</label><input type="text" class="form-input" id="fNote" placeholder="Mô tả ngắn..."></div>
+        <div class="form-group full" style="display:flex;justify-content:flex-end;gap:10px;margin-top:4px">
+          <button class="btn btn-secondary" onclick="clearForm()">✕ Xóa form</button>
+          <button class="btn btn-primary" id="submitBtn" onclick="submitTx()">✓ Ghi vào Sổ tay</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">🗂 Lịch sử giao dịch <span style="font-size:12px;color:var(--text3);font-weight:400" id="txCount"></span></div>
+      <button class="btn btn-secondary" style="font-size:12px;padding:5px 11px" onclick="syncAll()">↺ Tải lại</button>
+    </div>
+    <div class="card-body" style="padding-bottom:0">
+      <div class="filter-bar">
+        <input type="month" class="form-input" id="fxMonth" style="width:155px" onchange="doFilter()">
+        <select class="form-select" id="fxType" style="width:130px" onchange="doFilter()"><option value="">Tất cả loại</option><option value="Thu nhập">Thu nhập</option><option value="Chi phí">Chi tiêu</option></select>
+        <select class="form-select" id="fxCat" style="width:185px" onchange="doFilter()"><option value="">Tất cả hạng mục</option></select>
+        <input type="text" class="form-input" id="fxSearch" placeholder="🔍 Tìm kiếm..." style="flex:1;min-width:140px" oninput="doFilter()">
+      </div>
+    </div>
+    <div id="txTableWrap"><div class="loading-state"><div class="spinner"></div><div>Nhấn "↺ Đồng bộ" để tải dữ liệu</div></div></div>
+  </div>
+</div>
+
+<!-- TAB 2 -->
+<div class="tab-panel" id="tab-month">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px">
+    <div style="font-size:17px;font-weight:800">📊 Báo cáo Thu Chi Tháng</div>
+    <div class="month-nav">
+      <button class="m-btn" onclick="changeMonth(-1)">‹</button>
+      <div class="m-label" id="mLabel">Tháng 6/2026</div>
+      <button class="m-btn" onclick="changeMonth(1)">›</button>
+    </div>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi k-inc"><div class="kpi-icon">📈</div><div class="kpi-label">Tổng thu nhập</div><div class="kpi-value" id="m-inc">—</div><div class="kpi-sub" id="m-inc-s">—</div></div>
+    <div class="kpi k-exp"><div class="kpi-icon">📉</div><div class="kpi-label">Tổng chi tiêu</div><div class="kpi-value" id="m-exp">—</div><div class="kpi-sub" id="m-exp-s">—</div></div>
+    <div class="kpi k-bal"><div class="kpi-icon">💼</div><div class="kpi-label">Còn lại</div><div class="kpi-value" id="m-bal">—</div><div class="kpi-sub" id="m-bal-s">—</div></div>
+  </div>
+  <div class="report-cols" style="margin-bottom:18px">
+    <div class="card" style="margin-bottom:0">
+      <div class="card-header"><div class="card-title">🥧 Cơ cấu chi tiêu theo nhóm</div></div>
+      <div class="card-body"><div class="pie-wrap"><div style="width:220px;height:220px;position:relative"><canvas id="pieMonthly"></canvas></div><div class="pie-legend" id="pieLegendMonthly"></div></div></div>
+    </div>
+    <div class="card" style="margin-bottom:0">
+      <div class="card-header"><div class="card-title">📊 Thực chi vs Định mức</div></div>
+      <div class="card-body"><div style="position:relative;height:260px"><canvas id="barMonthly"></canvas></div></div>
+    </div>
+  </div>
+  <div class="report-cols">
+    <div>
+      <div class="card">
+        <div class="card-header"><div class="card-title">🎯 Định mức vs Thực chi</div></div>
+        <div class="card-body" id="bvaWrap"><div class="loading-state"><div class="spinner"></div></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <div class="card-header"><div class="card-title">📂 Chi tiết từng hạng mục</div></div>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th>Hạng mục</th><th>Nhóm</th><th style="text-align:right">Định mức</th><th style="text-align:right">Thực chi</th><th style="text-align:right">Còn lại</th></tr></thead><tbody id="monthDetailBody"></tbody></table></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-title">💰 Thu nhập chi tiết</div></div>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th>Hạng mục</th><th style="text-align:right">Số tiền</th><th>Người</th><th>Ngày</th></tr></thead><tbody id="incDetailBody"></tbody></table></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TAB 3 -->
+<div class="tab-panel" id="tab-year">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px">
+    <div style="font-size:17px;font-weight:800">📈 Biến động Năm 2026</div>
+    <span style="font-size:12px;color:var(--text3)" id="yrStatus">Đồng bộ để xem dữ liệu</span>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi k-inc"><div class="kpi-icon">📈</div><div class="kpi-label">Tổng thu cả năm</div><div class="kpi-value" id="y-inc">—</div><div class="kpi-sub">Lũy kế từ T1</div></div>
+    <div class="kpi k-exp"><div class="kpi-icon">📉</div><div class="kpi-label">Tổng chi cả năm</div><div class="kpi-value" id="y-exp">—</div><div class="kpi-sub">Lũy kế từ T1</div></div>
+    <div class="kpi k-bal"><div class="kpi-icon">🏦</div><div class="kpi-label">Tích lũy năm</div><div class="kpi-value" id="y-bal">—</div><div class="kpi-sub" id="y-rate">—</div></div>
+  </div>
+  <div class="report-cols" style="margin-bottom:18px">
+    <div class="card" style="margin-bottom:0">
+      <div class="card-header"><div class="card-title">🥧 Cơ cấu chi tiêu cả năm</div></div>
+      <div class="card-body"><div class="pie-wrap"><div style="width:220px;height:220px;position:relative"><canvas id="pieYearly"></canvas></div><div class="pie-legend" id="pieLegendYearly"></div></div></div>
+    </div>
+    <div class="card" style="margin-bottom:0">
+      <div class="card-header"><div class="card-title">📊 Thu chi từng tháng</div></div>
+      <div class="card-body"><div style="position:relative;height:260px"><canvas id="barYearly"></canvas></div></div>
+    </div>
+  </div>
+  <div style="font-size:16px;font-weight:800;margin-bottom:14px">🗓 Chi tiết từng tháng</div>
+  <div class="yr-grid" id="yrGrid"><div class="loading-state" style="grid-column:1/-1"><div class="spinner"></div><div>Đồng bộ để xem</div></div></div>
+  <div class="card" style="margin-top:18px">
+    <div class="card-header">
+      <div class="card-title">📋 Biến động chi tiêu theo hạng mục</div>
+      <select class="form-select" id="yrGrpFilter" style="width:200px;padding:5px 10px" onchange="renderYrCatTable()"><option value="">Tất cả nhóm</option></select>
+    </div>
+    <div class="table-wrap"><table class="data-table"><thead id="yrCatHead"></thead><tbody id="yrCatBody"><tr><td colspan="14" style="text-align:center;padding:30px;color:var(--text3)">Đồng bộ để xem</td></tr></tbody></table></div>
+  </div>
+</div>
+
+<!-- TAB 4 -->
+<div class="tab-panel" id="tab-cfg">
+  <div style="font-size:17px;font-weight:800;margin-bottom:18px">⚙️ Cài đặt & Định mức</div>
+  <div class="api-box">
+    <div class="api-box-title">🔗 Trạng thái kết nối Google Sheets</div>
+    <div class="api-box-desc">API Key và Apps Script đã cấu hình sẵn. Hỗ trợ <strong>thêm / sửa / xóa</strong> giao dịch trực tiếp.</div>
+    <div class="api-step"><div class="api-step-n">✓</div><div><strong>Spreadsheet ID:</strong> 13Uj6WQLhd1-BoAF1NUPYxu0jrGZsnx9ihSfUrrWevGI</div></div>
+    <div class="api-step"><div class="api-step-n">✓</div><div><strong>API Key:</strong> AIzaSyBRMux... (đã cấu hình)</div></div>
+    <div class="api-step"><div class="api-step-n">✓</div><div><strong>Apps Script:</strong> Hỗ trợ append / update / delete</div></div>
+    <details style="margin-top:12px">
+      <summary style="cursor:pointer;font-size:12.5px;font-weight:700;color:var(--accent)">📋 Code Apps Script mới (cần cập nhật để sửa/xóa hoạt động)</summary>
+      <div style="background:var(--surface3);border-radius:8px;padding:14px;margin-top:10px;overflow-x:auto">
+        <pre style="font-family:monospace;font-size:11px;line-height:1.7;color:var(--text2)">const SHEET_NAME = 'So tay giao dich';
+const SS_ID = '13Uj6WQLhd1-BoAF1NUPYxu0jrGZsnx9ihSfUrrWevGI';
+function doPost(e) {
+  try {
+    var data = JSON.parse(e.postData.contents);
+    var sheet = SpreadsheetApp.openById(SS_ID).getSheetByName(SHEET_NAME);
+    if (data.action === 'append') {
+      sheet.appendRow([data.date,data.type,data.amount,
+        data.category,data.account,data.person,data.note]);
+      return ok('appended');
+    }
+    if (data.action === 'delete') {
+      sheet.deleteRow(Number(data.sheetRow));
+      return ok('deleted');
+    }
+    if (data.action === 'update') {
+      var r = Number(data.sheetRow);
+      sheet.getRange(r,1).setValue(data.date);
+      sheet.getRange(r,2).setValue(data.type);
+      sheet.getRange(r,3).setValue(data.amount);
+      sheet.getRange(r,4).setValue(data.category);
+      sheet.getRange(r,5).setValue(data.account);
+      sheet.getRange(r,6).setValue(data.person);
+      sheet.getRange(r,7).setValue(data.note);
+      return ok('updated');
+    }
+  } catch(e) { return err(e.toString()); }
+}
+function doGet() { return ContentService.createTextOutput('OK'); }
+function ok(m) { return ContentService.createTextOutput(JSON.stringify({status:'ok',msg:m})).setMimeType(ContentService.MimeType.JSON); }
+function err(m) { return ContentService.createTextOutput(JSON.stringify({status:'error',msg:m})).setMimeType(ContentService.MimeType.JSON); }</pre>
+        <div style="margin-top:8px;padding:8px 12px;background:var(--yellow-light);border-radius:6px;color:#92650a;font-size:12px">⚠️ Sau khi cập nhật: <strong>Deploy → New deployment → Web app → Execute as Me → Access: Anyone</strong></div>
+      </div>
+    </details>
+    <button class="btn btn-primary" onclick="syncAll()" style="margin-top:12px">↺ Đồng bộ ngay</button>
+  </div>
+  <div class="two-col">
+    <!-- LEFT: ĐỊNH MỨC -->
+    <div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🎯 Định mức chi tiêu / tháng</div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <select class="form-select" id="budgetMonthSel" style="width:210px;padding:5px 10px;font-size:12.5px" onchange="onBudgetMonthChange()"><option value="default">Định mức chung (mặc định)</option></select>
+            <button class="btn btn-primary" onclick="saveBudgets()" style="font-size:12px;padding:5px 13px;white-space:nowrap">💾 Lưu</button>
+          </div>
+        </div>
+        <div class="card-body" style="padding:14px" id="budgetBody"></div>
+      </div>
+    </div>
+
+    <!-- RIGHT: QUẢN LÝ DANH MỤC + settings -->
+    <div>
+      <div class="card">
+        <div class="card-header"><div class="card-title">📂 Quản lý hạng mục Chi tiêu</div></div>
+        <div class="card-body" style="padding:14px" id="expCatTree"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><div class="card-title">📂 Danh mục khác</div></div>
+        <div class="card-body">
+          <div class="settings-sec">
+            <div class="settings-title">💰 Hạng mục Thu nhập</div>
+            <div id="incCatList" class="tag-list"></div>
+            <div style="display:flex;gap:8px;margin-top:10px">
+              <input type="text" class="form-input" id="newIncCat" placeholder="Tên hạng mục..." style="flex:1">
+              <button class="btn btn-primary" onclick="addIncCat()">+</button>
+            </div>
+          </div>
+          <div class="settings-sec">
+            <div class="settings-title">👤 Người thực hiện</div>
+            <div id="personList" class="tag-list"></div>
+            <div style="display:flex;gap:8px;margin-top:10px">
+              <input type="text" class="form-input" id="newPerson" placeholder="Tên người..." style="flex:1">
+              <button class="btn btn-primary" onclick="addPerson()">+</button>
+            </div>
+          </div>
+          <div class="settings-sec">
+            <div class="settings-title">🏦 Tài khoản</div>
+            <div id="accList" class="tag-list"></div>
+            <div style="display:flex;gap:8px;margin-top:10px">
+              <input type="text" class="form-input" id="newAccCode" placeholder="Mã TK" style="width:110px">
+              <input type="text" class="form-input" id="newAccName" placeholder="Tên tài khoản..." style="flex:1">
+              <button class="btn btn-primary" onclick="addAcc()">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><div class="card-title">🖥 Tùy chọn hiển thị</div></div>
+        <div class="card-body">
+          <div class="bud-row"><div class="bud-label">Hiển thị số rút gọn (M=triệu)</div><label class="tog"><input type="checkbox" id="togCompact" onchange="saveDisplay()"><span class="tog-sl"></span></label></div>
+          <div class="bud-row"><div class="bud-label">Cảnh báo vượt định mức</div><label class="tog"><input type="checkbox" id="togAlert" checked onchange="saveDisplay()"><span class="tog-sl"></span></label></div>
+          <div class="bud-row"><div class="bud-label">Tự động tải khi mở</div><label class="tog"><input type="checkbox" id="togAuto" checked onchange="saveDisplay()"><span class="tog-sl"></span></label></div>
+          <div class="bud-row"><div class="bud-label">Xóa toàn bộ dữ liệu local</div><button class="btn btn-danger" onclick="clearAll()" style="font-size:12px;padding:5px 12px">🗑 Xóa</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div><!-- /main -->
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<!-- CONFIG MODAL -->
+<div class="modal-bg" id="cfgModal">
+  <div class="modal-box">
+    <div class="modal-title">⚙ Cấu hình kết nối</div>
+    <div class="form-group" style="margin-bottom:12px"><label class="form-label">Spreadsheet ID</label><input class="form-input" id="cfgSid" value="13Uj6WQLhd1-BoAF1NUPYxu0jrGZsnx9ihSfUrrWevGI"></div>
+    <div class="form-group" style="margin-bottom:12px"><label class="form-label">API Key</label><input class="form-input" id="cfgKey" type="password" value="AIzaSyBRMuxFryj88NC5Cv0cReEA69F0UxwYOtM"></div>
+    <div class="form-group" style="margin-bottom:12px"><label class="form-label">Apps Script URL</label><input class="form-input" id="cfgScript" value="https://script.google.com/macros/s/AKfycbw4jXXeks0AlEH1tFvTcmAe7mAJ5-Ao0zPNiEdk86tQ2Q25ShoUju85RUNQEog0I2Vb2g/exec"></div>
+    <div class="form-group" style="margin-bottom:12px"><label class="form-label">Sheet giao dịch</label><input class="form-input" id="cfgTxSheet" value="Sổ tay giao dịch"></div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:18px">
+      <button class="btn btn-secondary" onclick="closeCfgModal()">Hủy</button>
+      <button class="btn btn-secondary" onclick="testConn()">🔍 Test</button>
+      <button class="btn btn-primary" onclick="saveCfgModal()">💾 Lưu</button>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT MODAL -->
+<div class="modal-bg" id="editModal">
+  <div class="modal-box">
+    <div class="modal-title">✏️ Chỉnh sửa giao dịch</div>
+    <div style="font-size:12px;color:var(--text3);margin-bottom:18px">Thay đổi sẽ được ghi đồng thời vào Google Sheets</div>
+    <div class="form-grid">
+      <div class="form-group"><label class="form-label">Ngày</label><input type="date" class="form-input" id="editDate"></div>
+      <div class="form-group"><label class="form-label">Số tiền (₫)</label><input type="text" class="form-input" id="editAmt" oninput="fmtAmt(this)"></div>
+      <div class="form-group"><label class="form-label">Loại giao dịch</label>
+        <select class="form-select" id="editType" onchange="fillEditCatDdl(this.value)">
+          <option value="Chi phí">Chi tiêu</option>
+          <option value="Thu nhập">Thu nhập</option>
+        </select>
+      </div>
+      <div class="form-group"><label class="form-label">Hạng mục</label><select class="form-select" id="editCat"></select></div>
+      <div class="form-group"><label class="form-label">Tài khoản</label><select class="form-select" id="editAcc"></select></div>
+      <div class="form-group"><label class="form-label">Người thực hiện</label><select class="form-select" id="editPerson"></select></div>
+      <div class="form-group full"><label class="form-label">Ghi chú</label><input type="text" class="form-input" id="editNote"></div>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:20px">
+      <button class="btn btn-secondary" onclick="closeEditModal()">Hủy</button>
+      <button class="btn btn-primary" id="saveEditBtn" onclick="saveEdit()">💾 Lưu thay đổi</button>
+    </div>
+  </div>
+</div>
+<script>
+var cfg={sid:'13Uj6WQLhd1-BoAF1NUPYxu0jrGZsnx9ihSfUrrWevGI',key:'AIzaSyBRMuxFryj88NC5Cv0cReEA69F0UxwYOtM',script:'https://script.google.com/macros/s/AKfycbw4jXXeks0AlEH1tFvTcmAe7mAJ5-Ao0zPNiEdk86tQ2Q25ShoUju85RUNQEog0I2Vb2g/exec',txSheet:'Sổ tay giao dịch'};
+var D={
+  txs:[],
+  cats:{
+    exp:['Tiền nhà','Hóa đơn (điện/nước/DV)','Ăn uống','Di chuyển','Mua sắm - Mỹ phẩm','Mua sắm - Đồ gia dụng','Mua sắm - Đồ vệ sinh','Mua sắm - Khác','Thời trang','Làm đẹp','Sức khỏe - KSK','Sức khỏe - Tiêm phòng','Sức khỏe - Thuốc thang','Sức khỏe - Thai sản','Giải trí','Biếu bố mẹ','Đầu tư','Tiền học','Khác'],
+    inc:['Tiền lương','Đóng góp','Thu nhập khác']
+  },
+  accs:[{c:'TM - D',n:'Tiền mặt - Dũng'},{c:'TM - M',n:'Tiền mặt - Mai'},{c:'TKNH - TCB',n:'TK Ngân hàng TCB'},{c:'TKNH - HSBC',n:'TK Ngân hàng HSBC'},{c:'TKNH - NCB',n:'TK Ngân hàng NCB'},{c:'TKNH - TPB',n:'TK Ngân hàng TPB'},{c:'TKNH - BIDV',n:'TK Ngân hàng BIDV'},{c:'TD - HSBC',n:'Tín dụng HSBC'},{c:'TD - NCB',n:'Tín dụng NCB'},{c:'TD - TPB',n:'Tín dụng TPB'},{c:'TC - TCB',n:'Thấu chi TCB'}],
+  persons:['Dũng','Mai','Chung','Mẹ Hằng','Bố Hiệp'],
+  groups:['1. Nhà ở & Hóa đơn','2. Ăn uống','3. Di chuyển','4. Mua sắm & Gia dụng','5. Cá nhân & Làm đẹp','6. Sức khỏe','7. Giải trí & Biếu tặng','8. Đầu tư & Khác'],
+  grpMap:{'Tiền nhà':'1. Nhà ở & Hóa đơn','Hóa đơn (điện/nước/DV)':'1. Nhà ở & Hóa đơn','Ăn uống':'2. Ăn uống','Di chuyển':'3. Di chuyển','Mua sắm - Mỹ phẩm':'4. Mua sắm & Gia dụng','Mua sắm - Đồ gia dụng':'4. Mua sắm & Gia dụng','Mua sắm - Đồ vệ sinh':'4. Mua sắm & Gia dụng','Mua sắm - Khác':'4. Mua sắm & Gia dụng','Thời trang':'5. Cá nhân & Làm đẹp','Làm đẹp':'5. Cá nhân & Làm đẹp','Sức khỏe - KSK':'6. Sức khỏe','Sức khỏe - Tiêm phòng':'6. Sức khỏe','Sức khỏe - Thuốc thang':'6. Sức khỏe','Sức khỏe - Thai sản':'6. Sức khỏe','Giải trí':'7. Giải trí & Biếu tặng','Biếu bố mẹ':'7. Giải trí & Biếu tặng','Đầu tư':'8. Đầu tư & Khác','Tiền học':'8. Đầu tư & Khác','Khác':'8. Đầu tư & Khác'},
+  budgets:{'Tiền nhà':8700000,'Hóa đơn (điện/nước/DV)':1300000,'Ăn uống':5000000,'Di chuyển':1000000,'Thời trang':1000000,'Làm đẹp':1000000,'Đầu tư':4000000,'Tiền học':3500000,'Khác':2500000},
+  display:{compact:false,alert:true,auto:true}
+};
+var GC={'1. Nhà ở & Hóa đơn':'#4361ee','2. Ăn uống':'#0ea472','3. Di chuyển':'#f5a623','4. Mua sắm & Gia dụng':'#7048e8','5. Cá nhân & Làm đẹp':'#f06595','6. Sức khỏe':'#3bc9db','7. Giải trí & Biếu tặng':'#e63757','8. Đầu tư & Khác':'#74c69d'};
+var curType='exp',curMonth=new Date().getMonth()+1,curYear=new Date().getFullYear();
+var filteredTxs=[],yrData=null,editingId=null,budgetViewMonth='default';
+var cPieM=null,cBarM=null,cPieY=null,cBarY=null;
+
+function fmt(n){if(n==null||isNaN(n))return'—';if(D.display.compact&&Math.abs(n)>=1e6)return(n/1e6).toFixed(1).replace(/\.0$/,'')+'M ₫';return new Intl.NumberFormat('vi-VN',{style:'currency',currency:'VND',maximumFractionDigits:0}).format(n);}
+function parseAmt(s){return parseInt((s||'').replace(/[^\d]/g,''))||0;}
+function fmtAmt(el){var r=el.value.replace(/[^\d]/g,'');if(r)el.value=parseInt(r).toLocaleString('vi-VN');}
+function mTxs(m,y){return D.txs.filter(function(t){if(!t.date)return false;var d=new Date(t.date);return d.getMonth()+1===m&&d.getFullYear()===y;});}
+function totInc(txs){return txs.filter(function(t){return t.type==='Thu nhập';}).reduce(function(s,t){return s+(t.amount||0);},0);}
+function totExp(txs){return txs.filter(function(t){return t.type==='Chi phí';}).reduce(function(s,t){return s+(t.amount||0);},0);}
+function toast(msg,type,ms){type=type||'info';ms=ms||3200;var w=document.getElementById('toastWrap'),el=document.createElement('div');el.className='toast t-'+type;el.innerHTML='<span>'+({'ok':'✅','err':'❌','info':'ℹ️'}[type]||'ℹ️')+'</span><span>'+msg+'</span>';w.appendChild(el);setTimeout(function(){el.remove();},ms);}
+function setSyncStatus(s){var dot=document.getElementById('syncDot'),lbl=document.getElementById('syncLabel');var m={online:['online','Đã kết nối'],syncing:['syncing','Đang đồng bộ...'],error:['error','Lỗi kết nối'],off:['','Chưa kết nối']};var r=m[s]||m.off;dot.className='sync-dot'+(r[0]?' '+r[0]:'');lbl.textContent=r[1];}
+function getBudgetKey(cat,mk){return(!mk||mk==='default')?cat:cat+'__'+mk;}
+function getBudget(cat,mk){if(mk&&mk!=='default'){var k=getBudgetKey(cat,mk);if(D.budgets[k]!==undefined)return D.budgets[k];}return D.budgets[cat]||0;}
+
+function saveStorage(){try{localStorage.setItem('ff_cfg',JSON.stringify(cfg));localStorage.setItem('ff_D',JSON.stringify({cats:D.cats,accs:D.accs,persons:D.persons,budgets:D.budgets,grpMap:D.grpMap,display:D.display}));localStorage.setItem('ff_txs',JSON.stringify(D.txs));}catch(e){}}
+function loadStorage(){try{var c=localStorage.getItem('ff_cfg');if(c)cfg=Object.assign({},cfg,JSON.parse(c));var d=localStorage.getItem('ff_D');if(d){var p=JSON.parse(d);if(p.cats)D.cats=p.cats;if(p.accs)D.accs=p.accs;if(p.persons)D.persons=p.persons;if(p.budgets)D.budgets=Object.assign({},D.budgets,p.budgets);if(p.grpMap)D.grpMap=Object.assign({},D.grpMap,p.grpMap);if(p.display)D.display=Object.assign({},D.display,p.display);}var t=localStorage.getItem('ff_txs');if(t)D.txs=JSON.parse(t);}catch(e){}}
+
+function goTab(t){document.querySelectorAll('.nav-tab').forEach(function(el){el.classList.remove('active');});document.querySelectorAll('.tab-panel').forEach(function(el){el.classList.remove('active');});document.querySelector('[data-tab="'+t+'"]').classList.add('active');document.getElementById('tab-'+t).classList.add('active');if(t==='tx'){renderKPIs();doFilter();}if(t==='month')renderMonthly();if(t==='year')renderYearly();if(t==='cfg')renderCfgUI();}
+
+function fetchSheet(sheet,range){var url='https://sheets.googleapis.com/v4/spreadsheets/'+cfg.sid+'/values/'+encodeURIComponent(sheet+'!'+range)+'?key='+cfg.key;return fetch(url).then(function(r){if(!r.ok)return r.json().then(function(e){throw new Error(e.error&&e.error.message||'API error');});return r.json();}).then(function(d){return d.values||[];});}
+function callScript(payload){if(!cfg.script)return Promise.resolve('local');return fetch(cfg.script,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),mode:'no-cors'}).then(function(){return'ok';});}
+
+function syncAll(){setSyncStatus('syncing');document.getElementById('syncBtn').textContent='⏳ Đang tải...';loadTx().then(function(){setSyncStatus('online');toast('Đồng bộ thành công!','ok');renderKPIs();doFilter();if(document.getElementById('tab-month').classList.contains('active'))renderMonthly();if(document.getElementById('tab-year').classList.contains('active'))renderYearly();}).catch(function(e){setSyncStatus('error');D.txs=genDemo();saveStorage();renderKPIs();doFilter();toast('Lỗi API – dùng dữ liệu demo: '+e.message,'err',5000);}).finally(function(){document.getElementById('syncBtn').textContent='↺ Đồng bộ';});}
+
+function loadTx(){var wrap=document.getElementById('txTableWrap');wrap.innerHTML='<div class="loading-state"><div class="spinner"></div><div>Đang tải giao dịch...</div></div>';return fetchSheet(cfg.txSheet,'A:J').then(function(rows){if(rows.length<2){D.txs=[];saveStorage();renderTxTable([]);return;}var start=(rows[0]&&isNaN(parseAmt(rows[0][2]))&&rows[0][2]!=='')?1:0;D.txs=rows.slice(start).map(function(r,i){return{id:i,sheetRow:start+i+1,date:r[0]||'',type:r[1]||'',amount:parseAmt(r[2]),category:r[3]||'',account:r[4]||'',person:r[5]||'',note:r[6]||''};}).filter(function(t){return t.date&&t.amount>0;});saveStorage();});}
+
+function genDemo(){var now=new Date(),y=now.getFullYear(),m=now.getMonth()+1,mp=String(m).padStart(2,'0');return[{id:1,sheetRow:0,date:y+'-'+mp+'-01',type:'Thu nhập',amount:25000000,category:'Tiền lương',account:'TKNH - TCB',person:'Dũng',note:'Lương tháng'},{id:2,sheetRow:0,date:y+'-'+mp+'-01',type:'Thu nhập',amount:15000000,category:'Tiền lương',account:'TKNH - TCB',person:'Mai',note:'Lương tháng'},{id:3,sheetRow:0,date:y+'-'+mp+'-02',type:'Chi phí',amount:8700000,category:'Tiền nhà',account:'TKNH - TCB',person:'Chung',note:'Thuê nhà'},{id:4,sheetRow:0,date:y+'-'+mp+'-03',type:'Chi phí',amount:1150000,category:'Hóa đơn (điện/nước/DV)',account:'TM - D',person:'Dũng',note:'Điện nước'},{id:5,sheetRow:0,date:y+'-'+mp+'-05',type:'Chi phí',amount:3200000,category:'Ăn uống',account:'TM - M',person:'Mai',note:'Đi chợ'},{id:6,sheetRow:0,date:y+'-'+mp+'-08',type:'Chi phí',amount:850000,category:'Di chuyển',account:'TM - D',person:'Dũng',note:'Xăng + Grab'},{id:7,sheetRow:0,date:y+'-'+mp+'-10',type:'Chi phí',amount:1500000,category:'Ăn uống',account:'TM - M',person:'Mai',note:'Ăn ngoài'},{id:8,sheetRow:0,date:y+'-'+mp+'-12',type:'Chi phí',amount:650000,category:'Làm đẹp',account:'TM - M',person:'Mai',note:'Cắt tóc'},{id:9,sheetRow:0,date:y+'-'+mp+'-15',type:'Chi phí',amount:4000000,category:'Đầu tư',account:'TKNH - TCB',person:'Dũng',note:'Tiết kiệm'},{id:10,sheetRow:0,date:y+'-'+mp+'-18',type:'Chi phí',amount:320000,category:'Sức khỏe - Thuốc thang',account:'TM - M',person:'Chung',note:'Thuốc'},{id:11,sheetRow:0,date:y+'-'+mp+'-20',type:'Chi phí',amount:1800000,category:'Ăn uống',account:'TM - D',person:'Dũng',note:'Đi chợ T3'},{id:12,sheetRow:0,date:y+'-'+mp+'-22',type:'Chi phí',amount:450000,category:'Giải trí',account:'TM - D',person:'Chung',note:'Phim + cà phê'},{id:13,sheetRow:0,date:y+'-'+mp+'-25',type:'Thu nhập',amount:2000000,category:'Thu nhập khác',account:'TM - M',person:'Mai',note:'Bán đồ cũ'},{id:14,sheetRow:0,date:y+'-'+mp+'-28',type:'Chi phí',amount:3500000,category:'Tiền học',account:'TKNH - TCB',person:'Chung',note:'Học phí'}];}
+
+function setType(t){curType=t;document.getElementById('tBtnExp').className='type-btn'+(t==='exp'?' active t-exp':'');document.getElementById('tBtnInc').className='type-btn'+(t==='inc'?' active t-inc':'');document.getElementById('fCatLbl').textContent=t==='exp'?'Hạng mục chi tiêu':'Hạng mục thu nhập';fillCatDdl();}
+function fillDropdowns(){fillCatDdl();document.getElementById('fAcc').innerHTML=D.accs.map(function(a){return'<option value="'+a.c+'">'+a.c+' – '+a.n+'</option>';}).join('');document.getElementById('fPerson').innerHTML=D.persons.map(function(p){return'<option>'+p+'</option>';}).join('');var fc=document.getElementById('fxCat');fc.innerHTML='<option value="">Tất cả hạng mục</option>'+D.cats.exp.concat(D.cats.inc).map(function(c){return'<option>'+c+'</option>';}).join('');}
+function fillCatDdl(){document.getElementById('fCat').innerHTML=(curType==='exp'?D.cats.exp:D.cats.inc).map(function(c){return'<option>'+c+'</option>';}).join('');}
+function clearForm(){document.getElementById('fAmt').value='';document.getElementById('fNote').value='';document.getElementById('fDate').value=new Date().toISOString().split('T')[0];}
+
+function submitTx(){var date=document.getElementById('fDate').value,amt=parseAmt(document.getElementById('fAmt').value);if(!date||!amt){toast('Nhập đầy đủ ngày và số tiền','err');return;}var data={action:'append',date:date,type:curType==='exp'?'Chi phí':'Thu nhập',amount:amt,category:document.getElementById('fCat').value,account:document.getElementById('fAcc').value,person:document.getElementById('fPerson').value,note:document.getElementById('fNote').value};var btn=document.getElementById('submitBtn');btn.disabled=true;btn.textContent='Đang lưu...';callScript(data).then(function(r){D.txs.unshift(Object.assign({},data,{id:Date.now(),sheetRow:0}));saveStorage();toast(r==='local'?'Đã lưu local':'Đã ghi vào Sổ tay!','ok');clearForm();renderKPIs();doFilter();if(document.getElementById('tab-month').classList.contains('active'))renderMonthly();}).catch(function(e){toast('Lỗi: '+e.message,'err');}).finally(function(){btn.disabled=false;btn.textContent='✓ Ghi vào Sổ tay';});}
+
+function delTx(id){if(!confirm('Xóa giao dịch này?\nSẽ xóa cả trong Google Sheets.'))return;var tx=D.txs.find(function(t){return t.id===id;});if(!tx)return;D.txs=D.txs.filter(function(t){return t.id!==id;});saveStorage();renderKPIs();doFilter();if(!tx.sheetRow||tx.sheetRow===0){toast('Đã xóa (dữ liệu demo)','info');return;}callScript({action:'delete',sheetRow:tx.sheetRow}).then(function(){toast('Đã xóa khỏi Google Sheets ✓','ok');setTimeout(function(){loadTx().then(function(){renderKPIs();doFilter();});},1500);}).catch(function(e){toast('Xóa local OK, lỗi sheet: '+e.message,'err',5000);});}
+
+function fillEditCatDdl(type){document.getElementById('editCat').innerHTML=(type==='Thu nhập'?D.cats.inc:D.cats.exp).map(function(c){return'<option value="'+c+'">'+c+'</option>';}).join('');}
+function openEditModal(id){var tx=D.txs.find(function(t){return t.id===id;});if(!tx)return;editingId=id;document.getElementById('editDate').value=tx.date;document.getElementById('editAmt').value=(tx.amount||0).toLocaleString('vi-VN');document.getElementById('editNote').value=tx.note||'';document.getElementById('editType').value=tx.type;fillEditCatDdl(tx.type);document.getElementById('editCat').value=tx.category;document.getElementById('editAcc').innerHTML=D.accs.map(function(a){return'<option value="'+a.c+'"'+(a.c===tx.account?' selected':'')+'>'+a.c+' – '+a.n+'</option>';}).join('');document.getElementById('editPerson').innerHTML=D.persons.map(function(p){return'<option value="'+p+'"'+(p===tx.person?' selected':'')+'>'+p+'</option>';}).join('');document.getElementById('editModal').classList.add('open');}
+function closeEditModal(){document.getElementById('editModal').classList.remove('open');editingId=null;}
+function saveEdit(){if(editingId===null)return;var tx=D.txs.find(function(t){return t.id===editingId;});if(!tx){closeEditModal();return;}var date=document.getElementById('editDate').value,amt=parseAmt(document.getElementById('editAmt').value);if(!date||!amt){toast('Nhập đầy đủ ngày và số tiền','err');return;}var updated={id:tx.id,sheetRow:tx.sheetRow,date:date,type:document.getElementById('editType').value,amount:amt,category:document.getElementById('editCat').value,account:document.getElementById('editAcc').value,person:document.getElementById('editPerson').value,note:document.getElementById('editNote').value};var idx=D.txs.findIndex(function(t){return t.id===editingId;});if(idx>-1)D.txs[idx]=updated;saveStorage();renderKPIs();doFilter();closeEditModal();if(!updated.sheetRow||updated.sheetRow===0){toast('Đã sửa (dữ liệu demo)','info');return;}var btn=document.getElementById('saveEditBtn');btn.disabled=true;callScript(Object.assign({action:'update'},updated)).then(function(){toast('Đã cập nhật Google Sheets ✓','ok');if(document.getElementById('tab-month').classList.contains('active'))renderMonthly();}).catch(function(e){toast('Sửa local OK, lỗi sheet: '+e.message,'err',5000);}).finally(function(){btn.disabled=false;});}
+
+function renderKPIs(){var now=new Date(),m=now.getMonth()+1,y=now.getFullYear(),txs=mTxs(m,y),inc=totInc(txs),exp=totExp(txs),bal=inc-exp;document.getElementById('k-inc').textContent=fmt(inc);document.getElementById('k-exp').textContent=fmt(exp);document.getElementById('k-bal').textContent=fmt(bal);document.getElementById('k-inc-s').textContent=txs.filter(function(t){return t.type==='Thu nhập';}).length+' khoản thu';document.getElementById('k-exp-s').textContent=txs.filter(function(t){return t.type==='Chi phí';}).length+' khoản chi';document.getElementById('k-bal-s').textContent=inc>0?'Tiết kiệm: '+Math.round(bal/inc*100)+'%':'—';}
+
+function doFilter(){var m=document.getElementById('fxMonth').value,tp=document.getElementById('fxType').value,cat=document.getElementById('fxCat').value,q=document.getElementById('fxSearch').value.toLowerCase();filteredTxs=D.txs.filter(function(tx){if(m){var d=new Date(tx.date);var tm=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');if(tm!==m)return false;}if(tp&&tx.type!==tp)return false;if(cat&&tx.category!==cat)return false;if(q&&![tx.note||'',tx.category||'',tx.person||''].join(' ').toLowerCase().includes(q))return false;return true;});renderTxTable(filteredTxs);}
+function renderTxTable(txs){var wrap=document.getElementById('txTableWrap');document.getElementById('txCount').textContent='('+txs.length+'/'+D.txs.length+')';if(!txs.length){wrap.innerHTML='<div class="empty"><div class="empty-icon">📭</div><div class="empty-text">Không có giao dịch phù hợp</div></div>';return;}var rows=txs.map(function(tx){return'<tr><td>'+tx.date+'</td><td><span class="badge '+(tx.type==='Thu nhập'?'badge-inc':'badge-exp')+'">'+tx.type+'</span></td><td class="'+(tx.type==='Thu nhập'?'amt-pos':'amt-neg')+'">'+fmt(tx.amount)+'</td><td><span class="cat-pill">'+(tx.category||'—')+'</span></td><td style="color:var(--text2)">'+(tx.account||'—')+'</td><td style="color:var(--text2)">'+(tx.person||'—')+'</td><td style="color:var(--text3);max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="'+(tx.note||'')+'">'+(tx.note||'—')+'</td><td><div style="display:flex;gap:4px"><button class="edit-btn" onclick="openEditModal('+tx.id+')" title="Sửa">✏️</button><button class="del-btn" onclick="delTx('+tx.id+')" title="Xóa">🗑</button></div></td></tr>';}).join('');wrap.innerHTML='<div class="table-wrap"><table class="data-table"><thead><tr><th>Ngày</th><th>Loại</th><th style="text-align:right">Số tiền</th><th>Hạng mục</th><th>Tài khoản</th><th>Người</th><th>Ghi chú</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div><div style="padding:10px 16px;font-size:12px;color:var(--text3);border-top:1px solid var(--border)">Hiển thị '+txs.length+'/'+D.txs.length+' giao dịch</div>';}
+function changeMonth(d){curMonth+=d;if(curMonth>12){curMonth=1;curYear++;}if(curMonth<1){curMonth=12;curYear--;}document.getElementById('mLabel').textContent='Tháng '+curMonth+'/'+curYear;renderMonthly();}
+function renderMonthly(){var txs=mTxs(curMonth,curYear),inc=totInc(txs),exp=totExp(txs),bal=inc-exp,mKey=curYear+'-'+String(curMonth).padStart(2,'0');document.getElementById('m-inc').textContent=fmt(inc);document.getElementById('m-exp').textContent=fmt(exp);document.getElementById('m-bal').textContent=fmt(bal);document.getElementById('m-inc-s').textContent=txs.filter(function(t){return t.type==='Thu nhập';}).length+' khoản';document.getElementById('m-exp-s').textContent=txs.filter(function(t){return t.type==='Chi phí';}).length+' khoản';document.getElementById('m-bal-s').textContent=inc>0?'Tiết kiệm: '+Math.round(bal/inc*100)+'%':'—';var catSpend={};txs.filter(function(t){return t.type==='Chi phí';}).forEach(function(t){catSpend[t.category]=(catSpend[t.category]||0)+t.amount;});renderPieMonthly(catSpend);renderBarMonthly(catSpend,mKey);renderBVA(catSpend,mKey);renderMonthDetailTable(catSpend,mKey);var incTxs=txs.filter(function(t){return t.type==='Thu nhập';});document.getElementById('incDetailBody').innerHTML=incTxs.length?incTxs.map(function(tx){return'<tr><td><span class="cat-pill">'+tx.category+'</span></td><td class="amt-pos">'+fmt(tx.amount)+'</td><td style="color:var(--text2)">'+tx.person+'</td><td style="color:var(--text3)">'+tx.date+'</td></tr>';}).join(''):'<tr><td colspan="4" style="text-align:center;padding:20px;color:var(--text3)">Chưa có thu nhập</td></tr>';}
+
+function renderPieMonthly(catSpend){var gs={};Object.keys(catSpend).forEach(function(c){var g=D.grpMap[c]||'8. Đầu tư & Khác';gs[g]=(gs[g]||0)+catSpend[c];});var labels=Object.keys(gs).filter(function(g){return gs[g]>0;}),vals=labels.map(function(g){return gs[g];}),colors=labels.map(function(g){return GC[g]||'#aaa';}),total=vals.reduce(function(a,b){return a+b;},0);if(cPieM)cPieM.destroy();cPieM=new Chart(document.getElementById('pieMonthly').getContext('2d'),{type:'doughnut',data:{labels:labels,datasets:[{data:vals,backgroundColor:colors,borderWidth:2,borderColor:'#fff',hoverOffset:6}]},options:{responsive:true,maintainAspectRatio:true,plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return c.label+': '+fmt(c.raw)+' ('+Math.round(c.raw/total*100)+'%)';}}}}}});document.getElementById('pieLegendMonthly').innerHTML=labels.map(function(l,i){return'<div class="pie-legend-row"><div class="pie-legend-dot" style="background:'+colors[i]+'"></div><div class="pie-legend-name">'+l.replace(/^\d+\.\s*/,'')+'</div><div class="pie-legend-val">'+(total>0?Math.round(vals[i]/total*100)+'%':'')+'</div></div>';}).join('');}
+
+function renderBarMonthly(catSpend,mKey){var gs={},gb={};D.groups.forEach(function(g){gs[g]=0;gb[g]=0;});Object.keys(catSpend).forEach(function(c){var g=D.grpMap[c]||'8. Đầu tư & Khác';gs[g]=(gs[g]||0)+catSpend[c];});D.cats.exp.forEach(function(c){var g=D.grpMap[c]||'8. Đầu tư & Khác';gb[g]=(gb[g]||0)+getBudget(c,mKey);});if(cBarM)cBarM.destroy();cBarM=new Chart(document.getElementById('barMonthly').getContext('2d'),{type:'bar',data:{labels:D.groups.map(function(g){return g.replace(/^\d+\.\s*/,'');}),datasets:[{label:'Thực chi',data:D.groups.map(function(g){return gs[g]||0;}),backgroundColor:D.groups.map(function(g){return(GC[g]||'#4361ee')+'cc';}),borderRadius:5,borderSkipped:false},{label:'Định mức',data:D.groups.map(function(g){return gb[g]||0;}),backgroundColor:'rgba(0,0,0,0.06)',borderColor:'rgba(0,0,0,0.15)',borderWidth:1.5,borderRadius:5,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{size:11},boxWidth:10,padding:12}},tooltip:{callbacks:{label:function(c){return c.dataset.label+': '+fmt(c.raw);}}}},scales:{x:{grid:{display:false},ticks:{font:{size:10},maxRotation:30}},y:{grid:{color:'rgba(0,0,0,0.05)'},ticks:{callback:function(v){return v>=1e6?(v/1e6).toFixed(1)+'M':v>=1000?(v/1000)+'K':v;},font:{size:10}}}}}}); }
+
+function renderBVA(catSpend,mKey){var wrap=document.getElementById('bvaWrap'),gs={},gb={};D.groups.forEach(function(g){gs[g]=0;gb[g]=0;});Object.keys(catSpend).forEach(function(c){var g=D.grpMap[c]||'8. Đầu tư & Khác';gs[g]=(gs[g]||0)+catSpend[c];});D.cats.exp.forEach(function(c){var g=D.grpMap[c]||'8. Đầu tư & Khác';gb[g]=(gb[g]||0)+getBudget(c,mKey);});var html='';D.groups.forEach(function(g){var sp=gs[g]||0,bg=gb[g]||0;if(sp===0&&bg===0)return;var pct=bg>0?Math.min(100,Math.round(sp/bg*100)):(sp>0?100:0),cls=pct>=90?'prog-red':pct>=70?'prog-yellow':'prog-green';html+='<div class="bva-row"><div class="bva-info"><div class="bva-name">'+g.replace(/^\d+\.\s*/,'')+'</div><div class="prog-wrap"><div class="prog-bar '+cls+'" style="width:'+pct+'%"></div></div><div class="bva-sub" style="margin-top:3px">'+pct+'% định mức</div></div><div class="bva-nums"><div class="bva-spent">'+fmt(sp)+'</div><div class="bva-lim">/ '+(bg>0?fmt(bg):'Không giới hạn')+'</div></div></div>';});wrap.innerHTML=html||'<div class="empty"><div class="empty-icon">💤</div><div class="empty-text">Chưa có chi tiêu</div></div>';}
+
+function renderMonthDetailTable(catSpend,mKey){var tbody=document.getElementById('monthDetailBody'),defKeys=Object.keys(D.budgets).filter(function(k){return!k.includes('__');}),allCats=Object.keys(Object.fromEntries?Object.fromEntries([].concat(Object.keys(catSpend),defKeys).map(function(k){return[k,1];})):{});if(!allCats.length){var tmp={};Object.keys(catSpend).concat(defKeys).forEach(function(k){tmp[k]=1;});allCats=Object.keys(tmp);}allCats.sort(function(a,b){return(D.grpMap[a]||'z').localeCompare(D.grpMap[b]||'z');});if(!allCats.length){tbody.innerHTML='<tr><td colspan="5" style="text-align:center;padding:20px;color:var(--text3)">Chưa có dữ liệu</td></tr>';return;}var total=0,rows=allCats.map(function(cat){var sp=catSpend[cat]||0,bg=getBudget(cat,mKey),rem=bg>0?bg-sp:null,hasOvr=D.budgets[getBudgetKey(cat,mKey)]!==undefined;total+=sp;return'<tr><td><span class="cat-pill">'+cat+'</span>'+(hasOvr?'<span style="font-size:10px;color:var(--accent);margin-left:4px">📅</span>':'')+'</td><td style="font-size:11px;color:var(--text3)">'+(D.grpMap[cat]||'—')+'</td><td style="text-align:right;color:var(--text3);font-family:var(--mono)">'+(bg>0?fmt(bg):'—')+'</td><td style="text-align:right" class="'+(sp>0?'amt-neg':'')+'">'+(sp>0?fmt(sp):'—')+'</td><td style="text-align:right" class="'+(rem!==null&&rem<0?'amt-neg':rem!==null?'amt-pos':'')+'">'+(rem!==null?fmt(rem):'—')+'</td></tr>';}).join('');tbody.innerHTML=rows+'<tr class="total-row"><td colspan="3">TỔNG CHI</td><td style="text-align:right" class="amt-neg">'+fmt(total)+'</td><td></td></tr>';}
+
+function renderYearly(){var lbls=['T1','T2','T3','T4','T5','T6','T7','T8','T9','T10','T11','T12'],mStats=lbls.map(function(l,i){var txs=mTxs(i+1,curYear);return{m:i+1,lbl:l,inc:totInc(txs),exp:totExp(txs),txs:txs};});yrData={mStats:mStats};var tI=mStats.reduce(function(s,m){return s+m.inc;},0),tE=mStats.reduce(function(s,m){return s+m.exp;},0),tB=tI-tE;document.getElementById('y-inc').textContent=fmt(tI);document.getElementById('y-exp').textContent=fmt(tE);document.getElementById('y-bal').textContent=fmt(tB);document.getElementById('y-rate').textContent=tI>0?'Tiết kiệm: '+Math.round(tB/tI*100)+'%':'—';document.getElementById('yrStatus').textContent='Năm '+curYear+' – '+D.txs.length+' giao dịch';renderBarYearly(mStats);renderPieYearly(mStats);renderYrGrid(mStats);renderYrGrpFilter();renderYrCatTable();}
+
+function renderBarYearly(mStats){if(cBarY)cBarY.destroy();cBarY=new Chart(document.getElementById('barYearly').getContext('2d'),{type:'bar',data:{labels:mStats.map(function(m){return m.lbl;}),datasets:[{label:'Thu nhập',data:mStats.map(function(m){return m.inc;}),backgroundColor:'rgba(14,164,114,.75)',borderRadius:4,borderSkipped:false},{label:'Chi tiêu',data:mStats.map(function(m){return m.exp;}),backgroundColor:'rgba(230,55,87,.75)',borderRadius:4,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{size:11},boxWidth:10,padding:12}},tooltip:{callbacks:{label:function(c){return c.dataset.label+': '+fmt(c.raw);}}}},scales:{x:{grid:{display:false},ticks:{font:{size:11}}},y:{grid:{color:'rgba(0,0,0,0.05)'},ticks:{callback:function(v){return v>=1e6?(v/1e6).toFixed(1)+'M':v>=1000?(v/1000)+'K':v;},font:{size:10}}}}}}); }
+
+function renderPieYearly(mStats){var cs={};mStats.forEach(function(m){m.txs.filter(function(t){return t.type==='Chi phí';}).forEach(function(t){cs[t.category]=(cs[t.category]||0)+t.amount;});});var gs={};Object.keys(cs).forEach(function(c){var g=D.grpMap[c]||'8. Đầu tư & Khác';gs[g]=(gs[g]||0)+cs[c];});var labels=Object.keys(gs).filter(function(g){return gs[g]>0;}),vals=labels.map(function(g){return gs[g];}),colors=labels.map(function(g){return GC[g]||'#aaa';}),total=vals.reduce(function(a,b){return a+b;},0);if(cPieY)cPieY.destroy();cPieY=new Chart(document.getElementById('pieYearly').getContext('2d'),{type:'doughnut',data:{labels:labels,datasets:[{data:vals,backgroundColor:colors,borderWidth:2,borderColor:'#fff',hoverOffset:6}]},options:{responsive:true,maintainAspectRatio:true,plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return c.label+': '+fmt(c.raw);}}}}}});document.getElementById('pieLegendYearly').innerHTML=labels.map(function(l,i){return'<div class="pie-legend-row"><div class="pie-legend-dot" style="background:'+colors[i]+'"></div><div class="pie-legend-name">'+l.replace(/^\d+\.\s*/,'')+'</div><div class="pie-legend-val">'+(total>0?Math.round(vals[i]/total*100)+'%':'')+'</div></div>';}).join('');}
+
+function renderYrGrid(mStats){var cur=new Date().getMonth()+1;document.getElementById('yrGrid').innerHTML=mStats.map(function(m){var bal=m.inc-m.exp;return'<div class="yr-card'+(m.m===cur?' cur':'')+'" onclick="curMonth='+m.m+';document.getElementById(\'mLabel\').textContent=\'Tháng '+m.m+'/'+curYear+'\';goTab(\'month\')"><div class="yr-name">Tháng '+m.m+(m.m===cur?' ●':'')+'</div><div class="yr-inc">+'+fmt(m.inc)+'</div><div class="yr-exp">-'+fmt(m.exp)+'</div><div class="yr-bal" style="color:'+(bal>=0?'var(--green)':'var(--red)')+'">= '+fmt(bal)+'</div></div>';}).join('');}
+function renderYrGrpFilter(){document.getElementById('yrGrpFilter').innerHTML='<option value="">Tất cả nhóm</option>'+D.groups.map(function(g){return'<option value="'+g+'">'+g+'</option>';}).join('');}
+function renderYrCatTable(){if(!yrData)return;var fg=document.getElementById('yrGrpFilter').value,mStats=yrData.mStats,tmp={};mStats.forEach(function(m){m.txs.filter(function(t){return t.type==='Chi phí';}).forEach(function(t){tmp[t.category]=1;});});var cats=Object.keys(tmp);if(fg)cats=cats.filter(function(c){return(D.grpMap[c]||'')===fg;});cats.sort(function(a,b){return(D.grpMap[a]||'').localeCompare(D.grpMap[b]||'');});document.getElementById('yrCatHead').innerHTML='<tr><th>Hạng mục</th>'+mStats.map(function(m){return'<th style="text-align:right">T'+m.m+'</th>';}).join('')+'<th style="text-align:right">Tổng</th></tr>';if(!cats.length){document.getElementById('yrCatBody').innerHTML='<tr><td colspan="14" style="text-align:center;padding:30px;color:var(--text3)">Không có dữ liệu</td></tr>';return;}var mTots=mStats.map(function(){return 0;});var rows=cats.map(function(cat){var vals=mStats.map(function(m){return m.txs.filter(function(t){return t.type==='Chi phí'&&t.category===cat;}).reduce(function(s,t){return s+t.amount;},0);});vals.forEach(function(v,i){mTots[i]+=v;});var tot=vals.reduce(function(a,b){return a+b;},0);return'<tr><td><span class="cat-pill">'+cat+'</span></td>'+vals.map(function(v){return'<td style="text-align:right;font-family:var(--mono);font-size:12px;color:'+(v>0?'var(--red)':'var(--text4)')+'">'+( v>0?fmt(v):'—')+'</td>';}).join('')+'<td style="text-align:right" class="amt-neg">'+fmt(tot)+'</td></tr>';}).join('');document.getElementById('yrCatBody').innerHTML=rows+'<tr class="total-row"><td>TỔNG</td>'+mTots.map(function(v){return'<td style="text-align:right;font-family:var(--mono)" class="amt-neg">'+(v>0?fmt(v):'—')+'</td>';}).join('')+'<td style="text-align:right;font-family:var(--mono)" class="amt-neg">'+fmt(mTots.reduce(function(a,b){return a+b;},0))+'</td></tr>';}
+function renderCfgUI(){renderBudgetUI();renderCatLists();renderPersonsList();renderAccList();document.getElementById('togCompact').checked=!!D.display.compact;document.getElementById('togAlert').checked=!!D.display.alert;document.getElementById('togAuto').checked=!!D.display.auto;}
+
+function renderBudgetUI(){var now=new Date(),opts=['<option value="default">Định mức chung (mặc định)</option>'];for(var i=-3;i<=11;i++){var d=new Date(now.getFullYear(),now.getMonth()-i,1),val=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),lbl='Tháng '+(d.getMonth()+1)+'/'+d.getFullYear()+(i===0?' (tháng này)':'');opts.push('<option value="'+val+'"'+(val===budgetViewMonth?' selected':'')+'>'+lbl+'</option>');}document.getElementById('budgetMonthSel').innerHTML=opts.join('');var isC=budgetViewMonth&&budgetViewMonth!=='default',mk=budgetViewMonth;var note=isC?'<div style="background:var(--accent-light);border:1px solid rgba(67,97,238,.2);border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:12.5px;color:var(--accent)">📅 Định mức riêng cho <strong>Tháng '+mk.split('-')[1]+'/'+mk.split('-')[0]+'</strong>. Ô trống = dùng định mức chung.</div>':'<div style="background:var(--surface3);border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:12px;color:var(--text3)">💡 Định mức <strong>mặc định</strong> cho tất cả tháng chưa có định mức riêng.</div>';var rows=D.cats.exp.map(function(cat){var sid='bg_'+cat.replace(/[^a-zA-Z0-9]/g,'_'),val=isC?(D.budgets[getBudgetKey(cat,mk)]!==undefined?D.budgets[getBudgetKey(cat,mk)]:''):(D.budgets[cat]||0),ph=isC?((D.budgets[cat]||0).toLocaleString('vi-VN')+' (chung)'):'0';return'<div class="bud-row"><div class="bud-label">'+cat+'<span style="font-size:10px;color:var(--text3);display:block">'+(D.grpMap[cat]||'')+'</span></div><input type="text" class="bud-input" id="'+sid+'" value="'+(val!==''&&val!==undefined?Number(val).toLocaleString('vi-VN'):'')+'" placeholder="'+ph+'" oninput="fmtAmt(this)"></div>';}).join('');document.getElementById('budgetBody').innerHTML=note+rows;}
+function onBudgetMonthChange(){budgetViewMonth=document.getElementById('budgetMonthSel').value;renderBudgetUI();}
+function saveBudgets(){var mk=budgetViewMonth,isC=mk&&mk!=='default';D.cats.exp.forEach(function(cat){var sid='bg_'+cat.replace(/[^a-zA-Z0-9]/g,'_'),el=document.getElementById(sid);if(!el)return;var raw=el.value.trim();if(isC){var k=getBudgetKey(cat,mk);if(raw==='')delete D.budgets[k];else D.budgets[k]=parseAmt(raw);}else{if(raw!=='')D.budgets[cat]=parseAmt(raw);}});saveStorage();toast(isC?'Đã lưu định mức tháng '+mk.split('-')[1]+'/'+mk.split('-')[0]+'!':'Đã lưu định mức chung!','ok');}
+function saveDisplay(){D.display.compact=document.getElementById('togCompact').checked;D.display.alert=document.getElementById('togAlert').checked;D.display.auto=document.getElementById('togAuto').checked;saveStorage();}
+function toggleGrp(el){var block=el.closest('.grp-block');block.classList.toggle('open');}
+
+/* ── BUDGET UI: grouped accordion ── */
+function renderBudgetUI(){
+  var now=new Date(),opts=['<option value="default">Định mức chung (mặc định)</option>'];
+  for(var i=-3;i<=11;i++){var d=new Date(now.getFullYear(),now.getMonth()-i,1),val=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),lbl='Tháng '+(d.getMonth()+1)+'/'+d.getFullYear()+(i===0?' (tháng này)':'');opts.push('<option value="'+val+'"'+(val===budgetViewMonth?' selected':'')+'>'+lbl+'</option>');}
+  document.getElementById('budgetMonthSel').innerHTML=opts.join('');
+  var isC=budgetViewMonth&&budgetViewMonth!=='default',mk=budgetViewMonth;
+  var note=isC
+    ?'<div style="background:var(--accent-light);border:1px solid rgba(67,97,238,.2);border-radius:8px;padding:9px 12px;margin-bottom:12px;font-size:12px;color:var(--accent)">📅 Định mức riêng cho <strong>Tháng '+mk.split('-')[1]+'/'+mk.split('-')[0]+'</strong>. Ô trống = dùng định mức chung.</div>'
+    :'<div style="background:var(--surface3);border-radius:8px;padding:9px 12px;margin-bottom:12px;font-size:12px;color:var(--text3)">💡 Định mức <strong>mặc định</strong> áp dụng cho tất cả tháng chưa có định mức riêng.</div>';
+
+  /* build group → cats map */
+  var grpCats={};
+  D.groups.forEach(function(g){grpCats[g]=[];});
+  D.cats.exp.forEach(function(cat){var g=D.grpMap[cat]||D.groups[D.groups.length-1];if(!grpCats[g])grpCats[g]=[];grpCats[g].push(cat);});
+
+  var html=note;
+  D.groups.forEach(function(g){
+    var cats=grpCats[g]||[];
+    /* group total budget */
+    var grpBgt=cats.reduce(function(s,c){return s+getBudget(c,mk);},0);
+    var color=GC[g]||'#aaa';
+    var subRows=cats.map(function(cat){
+      var sid='bg_'+cat.replace(/[^a-zA-Z0-9]/g,'_');
+      var val=isC?(D.budgets[getBudgetKey(cat,mk)]!==undefined?D.budgets[getBudgetKey(cat,mk)]:''):(D.budgets[cat]||0);
+      var ph=isC?((D.budgets[cat]||0).toLocaleString('vi-VN')+' (chung)'):'0';
+      var hasOvr=isC&&D.budgets[getBudgetKey(cat,mk)]!==undefined;
+      return'<div class="sub-row">'
+        +'<div class="sub-name">'+cat+(hasOvr?'<span class="sub-badge">tháng này</span>':'')+'</div>'
+        +'<input type="text" class="bud-input" id="'+sid+'" value="'+(val!==''&&val!==undefined?Number(val).toLocaleString('vi-VN'):'')+'" placeholder="'+ph+'" oninput="fmtAmt(this)">'
+        +'</div>';
+    }).join('');
+    html+='<div class="grp-block open">'
+      +'<div class="grp-header" onclick="toggleGrp(this)">'
+      +'<div class="grp-color" style="background:'+color+'"></div>'
+      +'<div class="grp-name">'+g+'</div>'
+      +'<div class="grp-summary">'+(grpBgt>0?fmt(grpBgt):'Chưa đặt')+'</div>'
+      +'<div class="grp-chevron">▶</div>'
+      +'</div>'
+      +'<div class="grp-body">'+(subRows||'<div style="padding:12px 14px 12px 34px;font-size:12px;color:var(--text3)">Chưa có hạng mục</div>')+'</div>'
+      +'</div>';
+  });
+  document.getElementById('budgetBody').innerHTML=html;
+}
+
+/* ── CAT TREE: Nhóm → hạng mục chi tiêu ── */
+function renderCatLists(){
+  /* Expense category tree */
+  var grpCats={};
+  D.groups.forEach(function(g){grpCats[g]=[];});
+  D.cats.exp.forEach(function(cat){var g=D.grpMap[cat]||D.groups[D.groups.length-1];if(!grpCats[g])grpCats[g]=[];grpCats[g].push(cat);});
+
+  var html='';
+  D.groups.forEach(function(g,gi){
+    var cats=grpCats[g]||[];
+    var color=GC[g]||'#aaa';
+    var catRows=cats.map(function(cat){
+      var ci=D.cats.exp.indexOf(cat);
+      return'<div class="cat-sub-row">'
+        +'<div class="cat-sub-name">'+cat+'</div>'
+        +'<button class="del-btn" onclick="rmExpCat('+ci+')" title="Xóa hạng mục">🗑</button>'
+        +'</div>';
+    }).join('');
+    /* add-sub input: uses grp index encoded in id */
+    var addId='newSubCat_'+gi;
+    html+='<div class="grp-block open">'
+      +'<div class="grp-header" onclick="toggleGrp(this)">'
+      +'<div class="grp-color" style="background:'+color+'"></div>'
+      +'<div class="grp-name">'+g+'</div>'
+      +'<div class="grp-summary" style="font-family:var(--sans)">'+cats.length+' hạng mục</div>'
+      +'<div class="grp-chevron">▶</div>'
+      +'</div>'
+      +'<div class="grp-body">'
+      +(catRows||'<div style="padding:10px 14px 10px 34px;font-size:12px;color:var(--text3)">Chưa có hạng mục</div>')
+      +'<div class="grp-add-row">'
+      +'<input type="text" class="form-input" id="'+addId+'" placeholder="Thêm hạng mục mới..." style="flex:1;font-size:12.5px;padding:6px 10px">'
+      +'<button class="btn btn-primary" onclick="addExpCatToGrp(\''+g+'\',\''+addId+'\')" style="padding:6px 12px;font-size:12px;white-space:nowrap">+ Thêm</button>'
+      +'</div>'
+      +'</div>'
+      +'</div>';
+  });
+  document.getElementById('expCatTree').innerHTML=html||'<div class="empty"><div class="empty-text">Chưa có nhóm nào</div></div>';
+
+  /* Income list stays tag-style */
+  document.getElementById('incCatList').innerHTML=D.cats.inc.map(function(c,i){return'<div class="tag-item">'+c+'<button class="tag-rm" onclick="rmIncCat('+i+')">×</button></div>';}).join('');
+}
+function renderPersonsList(){document.getElementById('personList').innerHTML=D.persons.map(function(p,i){return'<div class="tag-item">'+p+'<button class="tag-rm" onclick="rmPerson('+i+')">×</button></div>';}).join('');}
+function renderAccList(){document.getElementById('accList').innerHTML=D.accs.map(function(a,i){return'<div class="tag-item">'+a.c+'<button class="tag-rm" onclick="rmAcc('+i+')">×</button></div>';}).join('');}
+function addExpCatToGrp(grp,inputId){var v=document.getElementById(inputId).value.trim();if(!v)return;if(D.cats.exp.indexOf(v)>-1){toast('Hạng mục đã tồn tại','err');return;}D.cats.exp.push(v);D.grpMap[v]=grp;document.getElementById(inputId).value='';saveStorage();renderCatLists();renderBudgetUI();fillDropdowns();toast('Đã thêm "'+v+'" vào '+grp,'ok');}
+function addExpCat(){var v=document.getElementById('newExpCat')&&document.getElementById('newExpCat').value.trim(),g=document.getElementById('newExpGrp')&&document.getElementById('newExpGrp').value;if(!v)return;D.cats.exp.push(v);if(g)D.grpMap[v]=g;saveStorage();renderCatLists();renderBudgetUI();fillDropdowns();toast('Đã thêm: '+v,'ok');}
+function rmExpCat(i){if(!confirm('Xóa hạng mục "'+D.cats.exp[i]+'"?'))return;var cat=D.cats.exp[i];D.cats.exp.splice(i,1);delete D.grpMap[cat];saveStorage();renderCatLists();renderBudgetUI();fillDropdowns();}
+function addIncCat(){var v=document.getElementById('newIncCat').value.trim();if(!v)return;D.cats.inc.push(v);document.getElementById('newIncCat').value='';saveStorage();renderCatLists();fillDropdowns();toast('Đã thêm: '+v,'ok');}
+function rmIncCat(i){D.cats.inc.splice(i,1);saveStorage();renderCatLists();fillDropdowns();}
+function addPerson(){var v=document.getElementById('newPerson').value.trim();if(!v)return;D.persons.push(v);document.getElementById('newPerson').value='';saveStorage();renderPersonsList();fillDropdowns();toast('Đã thêm: '+v,'ok');}
+function rmPerson(i){D.persons.splice(i,1);saveStorage();renderPersonsList();fillDropdowns();}
+function addAcc(){var c=document.getElementById('newAccCode').value.trim(),n=document.getElementById('newAccName').value.trim();if(!c||!n)return;D.accs.push({c:c,n:n});document.getElementById('newAccCode').value='';document.getElementById('newAccName').value='';saveStorage();renderAccList();fillDropdowns();toast('Đã thêm: '+c,'ok');}
+function rmAcc(i){D.accs.splice(i,1);saveStorage();renderAccList();fillDropdowns();}
+function clearAll(){if(!confirm('Xóa toàn bộ dữ liệu local?'))return;localStorage.clear();location.reload();}
+
+function openCfgModal(){document.getElementById('cfgModal').classList.add('open');}
+function closeCfgModal(){document.getElementById('cfgModal').classList.remove('open');}
+function saveCfgModal(){cfg.sid=document.getElementById('cfgSid').value.trim();cfg.key=document.getElementById('cfgKey').value.trim();cfg.script=document.getElementById('cfgScript').value.trim();cfg.txSheet=document.getElementById('cfgTxSheet').value.trim();saveStorage();closeCfgModal();toast('Đã lưu cấu hình!','ok');if(cfg.key)syncAll();}
+function testConn(){var sid=document.getElementById('cfgSid').value.trim(),key=document.getElementById('cfgKey').value.trim();if(!sid||!key){toast('Nhập SID và API Key','err');return;}fetch('https://sheets.googleapis.com/v4/spreadsheets/'+sid+'?key='+key).then(function(r){return r.json().then(function(d){return{ok:r.ok,d:d};});}).then(function(res){if(res.ok)toast('✅ OK! File: '+res.d.properties.title,'ok',5000);else toast('❌ '+(res.d.error&&res.d.error.message||'Lỗi'),'err',5000);}).catch(function(e){toast('❌ '+e.message,'err',5000);});}
+
+document.getElementById('cfgModal').addEventListener('click',function(e){if(e.target===this)closeCfgModal();});
+document.getElementById('editModal').addEventListener('click',function(e){if(e.target===this)closeEditModal();});
+
+function init(){loadStorage();document.getElementById('fDate').value=new Date().toISOString().split('T')[0];var now=new Date();document.getElementById('fxMonth').value=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');document.getElementById('mLabel').textContent='Tháng '+curMonth+'/'+curYear;fillDropdowns();if(!D.txs.length){D.txs=genDemo();saveStorage();}renderKPIs();doFilter();if(D.display.auto&&cfg.key)syncAll();}
+window.addEventListener('DOMContentLoaded',init);
+</script>
+</body>
+</html>
